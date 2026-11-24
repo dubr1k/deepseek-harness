@@ -56,12 +56,12 @@ async query( platform: CordisInspectPlatform, providerId: string, methodName: st
 
 /**
  * Accept the first valid Client response for a pending query.
- * @param agentId - identity captured by the pending query; no Agent activation is required.
+ * @param sessionId - Session identity recorded by the pending query, including subagent Sessions.
  * @param requestId - Pending Client query identity.
  * @param resolution - Client provider result or failure.
  * @returns acknowledgement with accepted true only for a success that settles the query; only the first failure diagnostic is retained.
  */
-resolveClientQuery( agentId: SessionId, requestId: CordisInspectRequestId, resolution: CordisInspectQueryResolution, ): CordisInspectResolveAck
+resolveClientQuery( sessionId: SessionId, requestId: CordisInspectRequestId, resolution: CordisInspectQueryResolution, ): CordisInspectResolveAck
 ```
 
 Types: [Agent](core.zh.md) · [SessionId](core.zh.md)
@@ -173,7 +173,7 @@ async stop(agent: Agent, pluginId: CordisDynamicPluginId): Promise<DynamicCordis
 
 /**
  * Submit a Client inspect result or failure for a pending query.
- * @param agentId - identity captured by the pending query, including a Creator child.
+ * @param agentId - Session identity that owns the pending query; answering does not resolve or resume an Agent.
  * @param requestId - exact pending query identity.
  * @param resolution - provider result or structured refusal.
  * @returns acknowledgement with accepted true only for a valid success that settles the query;

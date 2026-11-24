@@ -9,7 +9,7 @@ import { brandString } from '@deepseek-ai/dsh-brand'
 import type { Fiber } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@deepseek-ai/dsh-session'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
 declare module '@deepseek-ai/dsh-llm' {
   interface MessageSourceMap {
@@ -524,7 +524,7 @@ export class DynamicCordisRunnerService extends TypertRemoteService {
 
   /**
    * Submit a Client inspect result or failure for a pending query.
-   * @param agentId - identity captured by the pending query, including a Creator child.
+   * @param agentId - Session identity that owns the pending query; answering does not resolve or resume an Agent.
    * @param requestId - exact pending query identity.
    * @param resolution - provider result or structured refusal.
    * @returns acknowledgement with accepted true only for a valid success that settles the query;
