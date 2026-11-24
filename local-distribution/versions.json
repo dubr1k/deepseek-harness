@@ -1,16 +1,16 @@
 {
-  "release": "stable-2026.11.24-1",
+  "release": "stable-2026.11.24-2",
   "platform": "macOS ARM64",
   "desktop": "0.2.3-alpha.2",
   "desktopKind": "original signed upstream app",
   "upstreamSource": "https://github.com/deepseek-ai/deepseek-harness",
   "codex": {
-    "version": "0.3.4-rc.9",
-    "commit": "c51cda2e02f996244014c5e526c9ecac6f2eac71",
-    "source": "sources/dsh-codex-auth-c51cda2e02f9.tar.gz",
-    "package": "payload/dsh-codex-auth-0.3.4-rc.9-c51cda2e02f9.tgz",
+    "version": "0.3.4-rc.10",
+    "commit": "90e7f955ef4c9468bc8ab41be2e7e653b3a77abf",
+    "source": "sources/dsh-codex-auth-90e7f955ef4c.tar.gz",
+    "package": "payload/dsh-codex-auth-0.3.4-rc.10-90e7f955ef4c.tgz",
     "repository": "https://github.com/dubr1k/dsh-codex-auth",
-    "sha256": "5e20a8dc342987591e98d7a695e1a521e1a25f41dfeb8b3862e212663d9e7d6a"
+    "sha256": "7c8159e99ee743fd895a0e3aeebd2f776e8935f4da20a6caa6fcb481d69f4d0a"
   },
   "plugins": [
     {
