@@ -1,16 +1,16 @@
 {
-  "release": "stable-2026.11.19-1",
+  "release": "stable-2026.11.24-1",
   "platform": "macOS ARM64",
-  "desktop": "0.2.2-rc.5",
+  "desktop": "0.2.3-alpha.2",
   "desktopKind": "original signed upstream app",
   "upstreamSource": "https://github.com/deepseek-ai/deepseek-harness",
   "codex": {
-    "version": "0.3.4-rc.8",
-    "commit": "476db25acff80c97b23abf962a4621aa6c98b792",
-    "source": "sources/dsh-codex-auth-476db25acff8.tar.gz",
-    "package": "payload/dsh-codex-auth-0.3.4-rc.8-476db25acff8.tgz",
+    "version": "0.3.4-rc.9",
+    "commit": "c51cda2e02f996244014c5e526c9ecac6f2eac71",
+    "source": "sources/dsh-codex-auth-c51cda2e02f9.tar.gz",
+    "package": "payload/dsh-codex-auth-0.3.4-rc.9-c51cda2e02f9.tgz",
     "repository": "https://github.com/dubr1k/dsh-codex-auth",
-    "sha256": "9b95940bebf6d71fce0f1f5f3834def0f55f13e99e3f3f6faecd36e1991437ea"
+    "sha256": "5e20a8dc342987591e98d7a695e1a521e1a25f41dfeb8b3862e212663d9e7d6a"
   },
   "plugins": [
     {
@@ -21,21 +21,16 @@
     {
       "directory": "workspace-tools",
       "name": "@dsh-local/dsh-workflow-tools",
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "directory": "task-templates",
       "name": "@dsh-local/view-fdb987b9-a0c5-4c5a-95a7-cb6447e1e59b",
       "version": "1.0.0"
-    },
-    {
-      "directory": "creator-inspect-hotfix",
-      "name": "dsh-creator-inspect-hotfix",
-      "version": "0.2.2-rc.5-fix.1"
     }
   ],
   "graphify": {
-    "version": "0.9.111",
+    "version": "0.9.118",
     "integration": "native DSH skill + local CLI; not an MCP server",
     "skill": "payload/graphify",
     "package": "graphifyy",
@@ -58,7 +53,7 @@
   "openDesign": {
     "integration": "optional existing MCP stdio launcher",
     "configuration": "payload/open-design.json; OPEN_DESIGN_CLI overrides local path",
-    "acceptance": "Desktop rc.2 MCP authentication status succeeded; project operations not exercised"
+    "acceptance": "OpenDesign Cloud authenticated status returned loggedIn=true via DSH 0.2.3-alpha.2"
   },
   "skillsInventory": [
     "akademicheskoe-issledovanie",
@@ -81,17 +76,17 @@
     "retrieval-practice-generator"
   ],
   "distributionRepository": "https://github.com/dubr1k/deepseek-harness/tree/release/codex-integrations/local-distribution",
-  "sourceBase": "https://github.com/deepseek-ai/deepseek-harness/pull/8736",
+  "sourceBase": "https://github.com/deepseek-ai/deepseek-harness/pull/8961",
   "baseArchive": {
-    "filename": "deepseek-harness-0.2.2-rc.5-mac-arm64.zip",
-    "originalUrl": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/deepseek-harness-0.2.2-rc.5-mac-arm64.zip",
-    "sha512Base64": "28C1+oaRcSjOwWvzqjXA4Cpic7bvTs++wOu3moAfRQMLhTPZv40G3GQTir0wuyuPGh/PsQH0ykb/qJD4pnWMxA==",
+    "filename": "deepseek-harness-0.2.3-alpha.2-mac-arm64.zip",
+    "originalUrl": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/deepseek-harness-0.2.3-alpha.2-mac-arm64.zip",
+    "sha512Base64": "bqSJCFTUwpq8+PK6H0KKLaculWQfdzR2R0MJWvGnsnpTxn3AZjWcvnhuFqLn2lWEBg1FdWOLroOgOwQeDKfHuw==",
     "signature": "codesign --verify --deep --strict passed"
   },
-  "upstreamReleaseTag": "dsh-v0.2.2-rc.5",
-  "upstreamSourceReleaseTag": "dsh-v0.2.2-rc.5",
+  "upstreamReleaseTag": "dsh-v0.2.3-alpha.2",
+  "upstreamSourceReleaseTag": "dsh-v0.2.3-alpha.2",
   "piAi": {
-    "forkBuild": "1.5.2",
+    "forkBuild": "1.6.0",
     "upstreamSignedDesktop": "1.3.0"
   }
 }

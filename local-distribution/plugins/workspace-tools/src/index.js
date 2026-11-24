@@ -44,8 +44,8 @@ export async function apply(ctx, config) {
   const domain = await ctx.storageDomain.open(storageDomainSpec);
   const engine = new WorkflowEngine(ctx, domain.table('records'), validated.value);
   ctx.effect(() => {
-    const offStart = ctx.root.on('subagent/start', info => engine.childStarted(info));
-    const offEnd = ctx.root.on('subagent/end', info => engine.childEnded(info));
+    const offStart = ctx.on('subagent/start', info => engine.childStarted(info), { global: true });
+    const offEnd = ctx.on('subagent/end', info => engine.childEnded(info), { global: true });
     return async () => { await engine.close(); offStart(); offEnd(); await domain.close(); };
   });
   await engine.recover();

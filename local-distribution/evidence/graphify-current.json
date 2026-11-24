@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-11-18",
-  "cliVersion": "0.9.111",
+  "checkedAt": "2026-11-24",
+  "cliVersion": "0.9.118",
   "package": "graphifyy",
   "executable": "~/.local/bin/graphify",
-  "dshAdapter": "0.9.111",
+  "dshAdapter": "0.9.118",
   "adapterFileHashes": {
-    "SKILL.md": "ee650b2193c1f118668f7cb1d97c3e28d597755957f896a6e064547092003cbf",
-    "ATTRIBUTION.md": "9b2f82e875c00f86305d2b29112b570e81c3a5e4e5e37fac8c848f9efabfb4b7",
+    "SKILL.md": "fe7acefa4e245d38deaccc14700db9e66994376fe05933eeef81e9e8734aac42",
+    "ATTRIBUTION.md": "65081a1a2499d2e32883efa3333549fc65d4b6c6e89abd25000071257f29168b",
     "references/operations.md": "09316377d9f908264c1107720692e22de0c6d68831469e2f690a5d805017f867"
   },
   "semanticProvider": {
@@ -28,9 +28,7 @@
   "checked": [
     "CLI --version",
     "AST-only extract and update on a synthetic project",
-    "query, path and explain on the generated graph",
-    "cluster-only --no-label --no-viz and its existing HTML behavior",
-    "installed DSH adapter matched to distribution files"
+    "query, path and explain on the generated graph"
   ],
   "limits": [
     "Semantic extraction and project memory operations were outside the synthetic smoke."

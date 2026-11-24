@@ -2,7 +2,7 @@
 set -eu
 cd -- "${0:A:h}"
 if [[ -d Integrations ]]; then cd Integrations; fi
-name='DeepSeek Harness (Pi 1.5.2).app'
+name='DeepSeek Harness (Pi 1.6.0).app'
 for app in "$HOME/Applications/$name" "/Applications/$name"; do
   if [[ -x "$app/Contents/MacOS/DeepSeek Harness" ]]; then
     export ELECTRON_RUN_AS_NODE=1

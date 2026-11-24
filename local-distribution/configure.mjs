@@ -41,16 +41,14 @@ try {
  const archive=path.join(plugin,path.basename(versions.codex.package));fs.copyFileSync(path.join(base,versions.codex.package),archive);
  const role=path.join(profile,'created-plugins/dsh-codex-role-compat');fs.cpSync(path.join(payload,'dsh-codex-role-compat'),role,{recursive:true});
  const manifestFile=path.join(profile,'package.json');const manifest=JSON.parse(fs.readFileSync(manifestFile,'utf8'));
- manifest.dependencies??={};manifest.dependencies['dsh-codex-auth']=`file:${archive}`;manifest.dependencies['dsh-codex-role-compat']='link:./created-plugins/dsh-codex-role-compat';
- if (forkDesktop) {
-  const relative = 'created-plugins/stable-kit/' + path.basename(archive, '.tgz');
-  const destination = path.join(profile, relative);
-  fs.mkdirSync(destination, {recursive:true});
-  execFileSync('/usr/bin/tar', ['-xzf', archive, '--strip-components', '1', '-C', destination]);
-  manifest.dependencies['dsh-codex-auth'] = 'link:./' + relative;
- }
+ manifest.dependencies??={};manifest.dependencies['dsh-codex-role-compat']='link:./created-plugins/dsh-codex-role-compat';
+ const relative = 'created-plugins/stable-kit/' + path.basename(archive, '.tgz');
+ const destination = path.join(profile, relative);
+ fs.mkdirSync(destination, {recursive:true});
+ execFileSync('/usr/bin/tar', ['-xzf', archive, '--strip-components', '1', '-C', destination]);
+ manifest.dependencies['dsh-codex-auth'] = 'link:./' + relative;
  retireExternalCodexRunner(manifest);
- installLocalPlugins(base,profile,manifest,{nativeCreator:forkDesktop});
+ installLocalPlugins(base,profile,manifest);
  const bundles=manifest.dsh.profile.bundles; if(!bundles.includes('dsh-codex-auth'))bundles.push('dsh-codex-auth');
  manifest.dsh.profile.bundles=bundles.filter(x=>x!=='@deepseek-ai/dsh-subagent-codex');
  fs.writeFileSync(manifestFile,JSON.stringify(manifest,null,2)+'\n');

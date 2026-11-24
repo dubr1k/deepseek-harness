@@ -3,5 +3,5 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write local-distribution/plugins/workspace-tools/README.md
 /workspace-tools:
-  en: 3c1f4628126ed0d9
-  zh: 2747dcd30ceef5ec
+  en: acad0b82f9975aa3
+  zh: f5f757d75842145f

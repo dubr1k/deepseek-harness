@@ -19,8 +19,8 @@ codesign --verify --deep --strict "$app"
 electron="$app/Contents/MacOS/DeepSeek Harness"
 archive=$(ELECTRON_RUN_AS_NODE=1 "$electron" -p 'JSON.parse(require("fs").readFileSync(process.argv[1])).codex.package' "$kit/versions.json")
 [[ "$archive" == payload/dsh-codex-auth-*.tgz && "${archive:t}" == "${archive#payload/}" ]]
-ditto --noextattr --norsrc "$app" "$root/DeepSeek Harness (Pi 1.5.2).app"
-codesign --verify --deep --strict "$root/DeepSeek Harness (Pi 1.5.2).app"
+ditto --noextattr --norsrc "$app" "$root/DeepSeek Harness (Pi 1.6.0).app"
+codesign --verify --deep --strict "$root/DeepSeek Harness (Pi 1.6.0).app"
 ln -s /Applications "$root/Applications"
 cp "$kit/Configure Fork.command" "$root/Настроить Harness.command"
 cp "$kit/docs/MACOS-FORK.ru.md" "$root/Установка.txt"
