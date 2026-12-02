@@ -51,7 +51,7 @@ export async function projectDocuments(root, signal) {
   for (const doc of documents) {
     if (doc.file === 'package.json') {
       try { const pkg = JSON.parse(doc.text); for (const [name, command] of Object.entries(pkg.scripts ?? {})) if (/^(?:test|lint|check|typecheck|build)(?::[\w-]+)?$/.test(name) && typeof command === 'string') add(`npm run ${name}`, `package.json → scripts.${name}`); }
-      catch { /* A malformed manifest supplies no selectable checks. */ }
+      catch { continue; }
       continue;
     }
     let heading = '', fence = false, accept = false, continued = '', firstLine = 0;
@@ -109,7 +109,7 @@ export function firecrawlCaptures(events) {
   const calls = new Map(), results = [];
   for (const event of events) {
     if (event.type === 'tool/call' && /^(?:mcp__firecrawl__firecrawl_scrape|firecrawl_scrape)$/.test(event.data.name)) {
-      try { const args = JSON.parse(event.data.arguments); const url = new URL(args.url); if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) continue; calls.set(event.data.callId, { url: url.href, callSeq: event.seq, tool: event.data.name }); } catch { /* Non-URL or malformed calls cannot be source evidence. */ }
+      try { const args = JSON.parse(event.data.arguments); const url = new URL(args.url); if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) continue; calls.set(event.data.callId, { url: url.href, callSeq: event.seq, tool: event.data.name }); } catch { continue; }
     }
     if (event.type !== 'tool/result' || event.data.error || event.data.message?.isError) continue;
     const call = calls.get(event.data.message?.toolCallId); if (!call) continue;
@@ -121,7 +121,7 @@ export function firecrawlCaptures(events) {
       if (typeof data.markdown === 'string') content = data.markdown;
       if (typeof data.metadata?.title === 'string') title = data.metadata.title;
       if (typeof data.metadata?.sourceURL === 'string') { const parsedUrl = new URL(data.metadata.sourceURL); if (['http:','https:'].includes(parsedUrl.protocol) && !parsedUrl.username && !parsedUrl.password) sourceUrl = parsedUrl.href; }
-    } catch { /* A text-only MCP response is retained verbatim as the captured result. */ }
+    } catch { sourceUrl = call.url; }
     results.push({ seq: event.seq, callSeq: call.callSeq, tool: call.tool, url: sourceUrl, title, retrievedAt: new Date(event.time).toISOString(), content, rawResult: raw, sourceType: 'Actual completed Firecrawl result', caveat: content === raw ? 'This is the verbatim tool response; page fields were not separately decoded.' : '' });
   }
   return results.slice(-30);

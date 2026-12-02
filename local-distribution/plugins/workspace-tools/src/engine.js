@@ -178,7 +178,11 @@ export class WorkflowEngine {
       const current = await this.git(project, signal); this.assertOp(op);
       if (input.fingerprint !== record.git.fingerprint || current.fingerprint !== record.git.fingerprint) { await this.transition(record.id, current => ({ ...current, stale: true })); throw new Error('Diff changed. Prepare a new review before requesting native review.'); }
       const agent = await this.liveRoot(project, record.sessionId, signal, caller);
-      if (!this.ctx.tools.executable(this.config.reviewerTool, agent)) throw new Error(`Configured native reviewer tool ${this.config.reviewerTool} is unavailable in this conversation.`);
+      const tools = this.ctx.tools;
+      const reviewer = typeof tools.executable === 'function'
+        ? tools.executable(this.config.reviewerTool, agent)
+        : tools.get(this.config.reviewerTool, agent);
+      if (!reviewer) throw new Error(`Configured native reviewer tool ${this.config.reviewerTool} is unavailable in this conversation.`);
       if ([...this.jobs.values()].some(other => other !== op && this.table.get(other.id)?.sessionId === record.sessionId)) throw new Error('Another review is active for this conversation.');
       this.assertOp(op); await this.updateOp(op, { state: 'starting-review', startedAt: now(), reviewerTool: this.config.reviewerTool }); this.assertOp(op);
       this.launch(op, async () => {
@@ -255,10 +259,10 @@ export class WorkflowEngine {
     this.track((async () => {
       const record = this.table.get(op.id);
       const text = textOf(info.lastAssistantMessage).slice(0, 100000); let parsed;
-      try { parsed = JSON.parse(text.replace(/^```json\s*/i, '').replace(/\s*```$/, '')); } catch { /* Unstructured native output stays evidence, never approval. */ }
+      try { parsed = JSON.parse(text.replace(/^```json\s*/i, '').replace(/\s*```$/, '')); } catch (_error) { /* Unstructured native output stays available as review evidence. */ }
       const valid = parsed?.complete === true && Array.isArray(parsed.findings) && parsed.findings.length <= 100 && parsed.findings.every(f => ['critical','high','medium','low','info'].includes(f.severity) && typeof f.file === 'string' && typeof f.message === 'string' && (f.line === null || (Number.isSafeInteger(f.line) && f.line > 0)) && typeof f.caveat === 'string');
-      let stale = true;
-      try { const project = await this.project(record.projectId); stale = (await this.git(project)).fingerprint !== record.git.fingerprint; } catch { /* Unknown current diff is stale, not verified. */ }
+      let stale;
+      try { const project = await this.project(record.projectId); stale = (await this.git(project)).fingerprint !== record.git.fingerprint; } catch { stale = true; }
       const state = op.failure ? 'failed' : info.stopReason === 'completed' && valid ? 'reviewed' : info.stopReason === 'aborted' ? 'cancelled' : 'incomplete';
       await this.finishOp(op, { childId: child.id, nativeRunId: child.runId, state, stale, stopReason: info.stopReason, reviewerText: text, findings: valid ? parsed.findings : [], caveats: [...(op.failure ? [op.failure] : []), ...(Array.isArray(parsed?.caveats) ? parsed.caveats.filter(x => typeof x === 'string').slice(0,20) : []), 'Native review is advisory, not a commit approval.', ...(valid ? [] : ['Native output was incomplete, failed or not structured findings.'])] });
     })().catch(error => this.finishOp(op, { state: 'failed', caveats: [error.message] })));

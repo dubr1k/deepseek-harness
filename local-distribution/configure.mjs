@@ -6,14 +6,14 @@ import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
 import {installLocalPlugins, mergeSettings, retireExternalCodexRunner} from './install-local-plugins.mjs';
 const forkDesktop = process.argv.includes('--fork-desktop');
-const app = forkDesktop ? path.resolve(path.dirname(process.execPath), '../..') : '/Applications/DeepSeek Harness.app';
+const app = path.resolve(path.dirname(process.execPath), '../..');
 const executable=path.join(app,'Contents/MacOS/DeepSeek Harness');
 const resources=path.join(app,'Contents/Resources');
 const require=createRequire(path.join(resources,'app.asar/dsh/package.json'));
 const yaml=require('js-yaml');
 class Expression { constructor(value) { this.value=value; } }
 const schema=yaml.DEFAULT_SCHEMA.extend([new yaml.Type('tag:yaml.org,2002:js',{kind:'scalar',construct:v=>new Expression(v),instanceOf:Expression,represent:v=>v.value})]);
-const home=path.join(os.homedir(),'.dsh');
+const home=process.env.DSH_HOME || path.join(os.homedir(),'.dsh');
 const profile=path.join(home,'profiles/desktop');
 const base=path.dirname(fileURLToPath(import.meta.url));
 const processes = execFileSync('/bin/ps', ['-ax', '-o', 'pid=,command='], {encoding:'utf8'}).split('\n');
@@ -24,7 +24,7 @@ for (const line of processes) {
  }
 }
 const versions=JSON.parse(fs.readFileSync(path.join(base,'versions.json'),'utf8'));
-const expected=versions.desktop;
+const expected=forkDesktop ? versions.forkDesktop : versions.desktop;
 const installed=execFileSync('/usr/bin/plutil',['-extract','CFBundleShortVersionString','raw',path.join(app,'Contents/Info.plist')],{encoding:'utf8'}).trim();
 if(installed!==expected) throw new Error(`This kit requires DSH ${expected}; found ${installed}. Validate a new release before upgrading.`);
 if (forkDesktop) {
@@ -48,7 +48,7 @@ try {
  execFileSync('/usr/bin/tar', ['-xzf', archive, '--strip-components', '1', '-C', destination]);
  manifest.dependencies['dsh-codex-auth'] = 'link:./' + relative;
  retireExternalCodexRunner(manifest);
- installLocalPlugins(base,profile,manifest);
+ installLocalPlugins(base,profile,manifest,{nativeCreator:forkDesktop});
  const bundles=manifest.dsh.profile.bundles; if(!bundles.includes('dsh-codex-auth'))bundles.push('dsh-codex-auth');
  manifest.dsh.profile.bundles=bundles.filter(x=>x!=='@deepseek-ai/dsh-subagent-codex');
  fs.writeFileSync(manifestFile,JSON.stringify(manifest,null,2)+'\n');

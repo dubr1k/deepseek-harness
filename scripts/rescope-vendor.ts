@@ -103,6 +103,17 @@ const GENERIC_SKIPS: readonly GenericSkip[] = [
   { file: 'packages/boot/app-boot/tests/config-schema.spec.ts', upstream: ['schemastery'] },
   // Directory name under `node_modules/@deepseek-ai`, not an unscoped package reference.
   { file: 'apps/web/tests/client-config-sync.e2e.ts', upstream: ['schemastery'] },
+  // Fork fixtures use runtime event and preset names; the scoped directory fixture uses a leaf name.
+  { file: 'apps/web/tests/creator-client-inspection.snapshot.ts', upstream: ['cordis'] },
+  { file: 'apps/web/tests/input-plugin-extensions.e2e.ts', upstream: ['schemastery'] },
+  { file: 'docs/upgrade-guide/v0.2.3-alpha.2/apply-patch-default-on/guide.md', upstream: ['cordis'] },
+  { file: 'docs/upgrade-guide/v0.2.3-alpha.2/apply-patch-default-on/guide.zh.md', upstream: ['cordis'] },
+  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/index.js', upstream: ['cordis'] },
+  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/typert.host.js', upstream: ['cordis'] },
+  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/types/index.js', upstream: ['cordis'] },
+  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/types/inspect-registry.js', upstream: ['cordis'] },
+  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/types/types.d.ts', upstream: ['cordis'] },
+  { file: 'packages/extensions/cordis-host-runner/tests/inspect-subagent.host.spec.ts', upstream: ['cordis'] },
   // The codemod's positive and negative fixtures contain both package spellings.
   { file: 'scripts/rescope-vendor.spec.ts', upstream: RENAMES.map(rename => rename.upstream), fixture: true },
   // Asserts the vendored-manifest table, which gains an upstream-name column.

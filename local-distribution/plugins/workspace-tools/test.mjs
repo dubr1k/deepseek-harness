@@ -141,6 +141,8 @@ test('cancelled command cannot be overwritten by late successful completion', ()
 
 test('fast native end is retained before durable childId write; duplicate end is idempotent', () => fixture(async root => {
   const h=host(root); fastGit(h); await h.table.put('r',fakeReview(root));
+  h.ctx.tools.get = h.ctx.tools.executable;
+  delete h.ctx.tools.executable;
   const barrier=defer(); h.table.before=async(_id,r)=>{if(r.childId) await barrier.promise;};
   nativeAdapter(h,info=>{h.engine.childEnded(ending());});
   const start=h.engine.dispatch(args('start_review',{id:'r',confirm:true,fingerprint:'fp'})); const op=h.engine.jobs.get('r'); await start;

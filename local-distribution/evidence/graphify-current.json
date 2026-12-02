@@ -1,36 +1,16 @@
 {
-  "checkedAt": "2026-11-24",
-  "cliVersion": "0.9.118",
+  "checkedAt": "2026-12-02",
+  "cliVersion": "0.9.124",
   "package": "graphifyy",
-  "executable": "~/.local/bin/graphify",
-  "dshAdapter": "0.9.118",
+  "dshAdapter": "0.9.124",
   "adapterFileHashes": {
-    "SKILL.md": "fe7acefa4e245d38deaccc14700db9e66994376fe05933eeef81e9e8734aac42",
+    "SKILL.md": "402e6d6d8e21a251670047f2f1a254c2ff8179c6ab306658e6a09392ef20996b",
     "ATTRIBUTION.md": "65081a1a2499d2e32883efa3333549fc65d4b6c6e89abd25000071257f29168b",
     "references/operations.md": "09316377d9f908264c1107720692e22de0c6d68831469e2f690a5d805017f867"
   },
-  "semanticProvider": {
-    "name": "openrouter",
-    "base_url": "https://openrouter.ai/api/v1",
-    "default_model": "google/gemini-3.8-flash",
-    "env_key": "OPENROUTER_API_KEY",
-    "temperature": 0,
-    "vision": true
-  },
-  "credentialFileExists": true,
-  "credentialFileMode": "0600",
-  "credentialValuePublished": false,
-  "dshMcpServers": [
-    "open-design",
-    "firecrawl"
+  "checks": [
+    "CLI version",
+    "query, path and explain on a synthetic two-node graph"
   ],
-  "graphifyMcpConnected": false,
-  "checked": [
-    "CLI --version",
-    "AST-only extract and update on a synthetic project",
-    "query, path and explain on the generated graph"
-  ],
-  "limits": [
-    "Semantic extraction and project memory operations were outside the synthetic smoke."
-  ]
+  "semanticExtractionTested": false
 }

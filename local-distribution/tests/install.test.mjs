@@ -50,7 +50,7 @@ test('the updated kit removes the retired Creator hotfix from an existing profil
   try {
     const hotfix = 'dsh-creator-inspect-hotfix';
     const manifest = { dependencies: { [hotfix]: '0.2.2-rc.5-fix.1' }, dsh: { profile: { bundles: [hotfix] } } };
-    installLocalPlugins(base, profile, manifest);
+    installLocalPlugins(base, profile, manifest, {nativeCreator:true});
     assert.equal(manifest.dependencies['dsh-creator-inspect-hotfix'], undefined);
     assert.ok(!manifest.dsh.profile.bundles.includes('dsh-creator-inspect-hotfix'));
     assert.ok(manifest.dsh.profile.bundles.includes('@dsh-local/dsh-workflow-tools'));
