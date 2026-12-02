@@ -19,6 +19,7 @@ import type {
   Api,
   BedrockCompat,
   ChatTemplateKwargValue,
+  GoogleCompat,
   KnownApi,
   MistralConversationsCompat,
   Model,
@@ -327,8 +328,14 @@ const ANTHROPIC_COMPAT_GATE = {
 
 /** Disposition of every `BedrockCompat` field; a drift gate like the one above. */
 const BEDROCK_COMPAT_GATE = {
+  supportsReasoningReplay: 'withhold',
   supportsStrictMode: 'offer',
 } as const satisfies Record<keyof BedrockCompat, CompatDisposition>
+
+/** Strict tool validation applies to both Google APIs. */
+const GOOGLE_COMPAT_GATE = {
+  supportsStrictMode: 'offer',
+} as const satisfies Record<keyof GoogleCompat, CompatDisposition>
 
 /** Disposition of every `MistralConversationsCompat` field. */
 const MISTRAL_COMPAT_GATE = {
@@ -355,6 +362,8 @@ type ApiWithCompat = { [K in KnownApi]: NonNullable<Model<K>['compat']> extends 
  * models declare.
  */
 const COMPAT_GATES: Readonly<Record<ApiWithCompat, Readonly<Record<string, CompatDisposition>>>> = {
+  'google-generative-ai': GOOGLE_COMPAT_GATE,
+  'google-vertex': GOOGLE_COMPAT_GATE,
   'mistral-conversations': MISTRAL_COMPAT_GATE,
   'openai-completions': COMPLETIONS_COMPAT_GATE,
   'openai-responses': RESPONSES_COMPAT_GATE,

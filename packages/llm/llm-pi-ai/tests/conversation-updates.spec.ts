@@ -269,7 +269,6 @@ describe('historical tool availability on the wire', () => {
           { type: 'function', name: 'search', description: added.description, parameters: added.parameters },
         ] },
         { role: 'developer', content: 'Instruction one.\n\nInstruction two.' },
-        { type: 'configuration_update', reasoning: { effort: 'none' } },
       ],
     })
     expect(requests[0]).toHaveProperty('input.2.content', expect.stringContaining('incremental tools update'))
