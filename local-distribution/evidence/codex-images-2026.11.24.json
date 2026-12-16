@@ -1,0 +1,410 @@
+{
+  "checkedOn": "2026-11-24",
+  "scope": "One ChatGPT subscription account via Codex generation and edit",
+  "parameterProbes": [
+    {
+      "id": "model-invalid",
+      "request": {
+        "model": "dsh-image-model-does-not-exist",
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "n": 1
+      },
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "format": "png",
+        "count": 1,
+        "outputTokens": 343
+      },
+      "items": [
+        {
+          "bytes": 913621,
+          "width": 1536,
+          "height": 1024,
+          "colorType": 2
+        }
+      ]
+    },
+    {
+      "id": "baseline",
+      "request": {
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "n": 1
+      },
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "format": "png",
+        "count": 1,
+        "outputTokens": 343
+      },
+      "items": [
+        {
+          "bytes": 886146,
+          "width": 1536,
+          "height": 1024,
+          "colorType": 2
+        }
+      ]
+    },
+    {
+      "id": "model-flare",
+      "request": {
+        "model": "gpt-image-2.5-flare",
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "n": 1
+      },
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "format": "png",
+        "count": 1,
+        "outputTokens": 343
+      },
+      "items": [
+        {
+          "bytes": 869569,
+          "width": 1536,
+          "height": 1024,
+          "colorType": 2
+        }
+      ]
+    },
+    {
+      "id": "size-square",
+      "request": {
+        "model": "gpt-image-2",
+        "size": "1024x1024",
+        "quality": "low",
+        "background": "opaque",
+        "n": 1
+      },
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "format": "png",
+        "count": 1,
+        "outputTokens": 343
+      },
+      "items": [
+        {
+          "bytes": 895507,
+          "width": 1536,
+          "height": 1024,
+          "colorType": 2
+        }
+      ]
+    },
+    {
+      "id": "quality-high",
+      "request": {
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "high",
+        "background": "opaque",
+        "n": 1
+      },
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "format": "png",
+        "count": 1,
+        "outputTokens": 343
+      },
+      "items": [
+        {
+          "bytes": 917459,
+          "width": 1536,
+          "height": 1024,
+          "colorType": 2
+        }
+      ]
+    },
+    {
+      "id": "size-portrait",
+      "request": {
+        "model": "gpt-image-2",
+        "size": "1024x1536",
+        "quality": "low",
+        "background": "opaque",
+        "n": 1
+      },
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "format": "png",
+        "count": 1,
+        "outputTokens": 343
+      },
+      "items": [
+        {
+          "bytes": 888234,
+          "width": 1536,
+          "height": 1024,
+          "colorType": 2
+        }
+      ]
+    },
+    {
+      "id": "count-two",
+      "request": {
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "n": 2
+      },
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "format": "png",
+        "count": 1,
+        "outputTokens": 343
+      },
+      "items": [
+        {
+          "bytes": 870062,
+          "width": 1536,
+          "height": 1024,
+          "colorType": 2
+        }
+      ]
+    },
+    {
+      "id": "quality-invalid",
+      "request": {
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "dsh-invalid-quality",
+        "background": "opaque",
+        "n": 1
+      },
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "format": "png",
+        "count": 1,
+        "outputTokens": 343
+      },
+      "items": [
+        {
+          "bytes": 867680,
+          "width": 1536,
+          "height": 1024,
+          "colorType": 2
+        }
+      ]
+    },
+    {
+      "id": "background-transparent",
+      "request": {
+        "model": "gpt-image-2",
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "transparent",
+        "n": 1
+      },
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "transparent",
+        "format": "png",
+        "count": 1,
+        "outputTokens": 1372
+      },
+      "items": [
+        {
+          "bytes": 963539,
+          "width": 1536,
+          "height": 1024,
+          "colorType": 6
+        }
+      ]
+    }
+  ],
+  "aspectRatioProbes": {
+    "size": "auto",
+    "quality": "auto",
+    "cases": [
+      {
+        "id": "landscape",
+        "status": 200,
+        "result": {
+          "size": "1536x1024",
+          "quality": "low",
+          "background": "opaque",
+          "count": 1
+        },
+        "items": [
+          {
+            "width": 1536,
+            "height": 1024,
+            "colorType": 2
+          }
+        ]
+      },
+      {
+        "id": "portrait",
+        "status": 200,
+        "result": {
+          "size": "1024x1536",
+          "quality": "low",
+          "background": "opaque",
+          "count": 1
+        },
+        "items": [
+          {
+            "width": 1024,
+            "height": 1536,
+            "colorType": 2
+          }
+        ]
+      },
+      {
+        "id": "square",
+        "status": 200,
+        "result": {
+          "size": "1254x1254",
+          "quality": "low",
+          "background": "opaque",
+          "count": 1
+        },
+        "items": [
+          {
+            "width": 1254,
+            "height": 1254,
+            "colorType": 2
+          }
+        ]
+      }
+    ]
+  },
+  "editProbes": [
+    {
+      "id": "edit-opaque",
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "low",
+        "background": "opaque",
+        "count": 1
+      },
+      "items": [
+        {
+          "width": 1536,
+          "height": 1024,
+          "colorType": 2
+        }
+      ]
+    },
+    {
+      "id": "edit-transparent",
+      "status": 200,
+      "result": {
+        "size": "1536x1024",
+        "quality": "medium",
+        "background": "transparent",
+        "count": 1
+      },
+      "items": [
+        {
+          "width": 1536,
+          "height": 1024,
+          "colorType": 6
+        }
+      ]
+    }
+  ],
+  "transparentAlphaExtrema": {
+    "generation": [
+      0,
+      254
+    ],
+    "edit": [
+      0,
+      254
+    ]
+  },
+  "pluginChecks": {
+    "command": "pnpm run check",
+    "testFiles": 31,
+    "tests": 573
+  },
+  "appChecks": {
+    "desktopVersion": "0.2.3-alpha.2",
+    "desktop": [
+      {
+        "app": "fork",
+        "compactCreate": true,
+        "settingsSwitchOnly": true,
+        "settingsSwitchWritable": true,
+        "pageErrors": []
+      },
+      {
+        "app": "signed",
+        "compactCreate": true,
+        "settingsSwitchOnly": true,
+        "settingsSwitchWritable": true,
+        "pageErrors": []
+      }
+    ],
+    "web": {
+      "createDraft": true,
+      "editDraft": true,
+      "renderedSizes": [
+        "Actual size: 1254×1254",
+        "Actual size: 1254×1254"
+      ],
+      "pageErrors": [],
+      "narrowViewport": {
+        "width": 390,
+        "height": 800
+      },
+      "generation": {
+        "background": "transparent",
+        "referenceCount": 0,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      "edit": {
+        "background": "transparent",
+        "referenceCount": 1,
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      }
+    },
+    "profileVersion": {
+      "desktop": "0.3.4-rc.10",
+      "headless": "0.3.4-rc.10"
+    },
+    "diskImageSha256": "7827871a418e4099597c5736e483fbfa9ea09ab5e778301c8aed5ff05b5dda0c"
+  }
+}

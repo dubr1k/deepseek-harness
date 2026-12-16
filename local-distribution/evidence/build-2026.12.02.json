@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-02",
+  "desktop": "0.2.3-alpha.3",
+  "runtime": "1.7.0",
+  "architecture": "macOS arm64",
+  "diskImage": {
+    "sha256": "a040b6e4fe22423cc89018a53ef168de5ad0247b4c4586285f0ee24e045385f7",
+    "verified": true,
+    "readOnlyMountInstaller": "passed",
+    "appSignature": "ad hoc"
+  },
+  "codexPlugin": "0.3.4-rc.13",
+  "codexPluginChecks": {
+    "testsPassed": 576,
+    "typecheck": "passed",
+    "packageSmoke": "passed",
+    "publint": "passed"
+  },
+  "liveChecks": {
+    "profile": "isolated",
+    "codexReply": "RELEASE_SMOKE_OK",
+    "model": "gpt-6.1-sol",
+    "weeklyQuota": true,
+    "nativeRoles": [
+      "scout_luna",
+      "worker_terra",
+      "specialist_sol",
+      "reviewer_astra"
+    ],
+    "workspaceReview": {
+      "checks": 1,
+      "reviewed": true
+    },
+    "handoff": true,
+    "reopenAndExportAfterRestart": true,
+    "firecrawl": "example.com",
+    "openDesign": "authenticated",
+    "creator": {
+      "clientInspection": true,
+      "createdAndLoadedPlugin": true,
+      "stopReason": "completed"
+    },
+    "browser": {
+      "fast": "Fast · Off",
+      "imageDialog": true,
+      "Task templates": true,
+      "Project Passport": true,
+      "passportMarkdown": true,
+      "Workspace tools": true,
+      "errors": []
+    },
+    "codexImages": {
+      "generatedOnFirstTurn": true,
+      "originalBytes": 1048425,
+      "editedBytes": 1007641,
+      "originalSize": [
+        1536,
+        1024
+      ],
+      "editedSize": [
+        1536,
+        1024
+      ]
+    }
+  },
+  "graphifyEvidence": "graphify-current.json",
+  "source": "https://github.com/dubr1k/deepseek-harness/releases/tag/fork-v0.2.3-alpha.3",
+  "buildGatesPassed": 10,
+  "creatorSnapshotReplay": "passed"
+}

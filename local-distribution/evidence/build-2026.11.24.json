@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-24",
+  "desktop": "0.2.3-alpha.2",
+  "node": "24.22.3",
+  "macosArch": "arm64",
+  "harnessSource": "https://github.com/deepseek-ai/deepseek-harness/pull/8961",
+  "checks": {
+    "harnessBuild": 10,
+    "harnessFocusedTests": 859,
+    "desktopPatchPolicyTests": 16,
+    "creatorBrowserReplay": 1,
+    "docSync": 43,
+    "codexTests": 573,
+    "localPluginTests": 34,
+    "packageAndPublint": "passed",
+    "forkInstaller": "fresh isolated profile and second offline run passed",
+    "diskImage": "checksum, installed app signature, payload match and mounted version verified"
+  },
+  "live": {
+    "chatgptSubscriptions": {
+      "authorization": "Codex CLI ChatGPT login",
+      "regression": "Codex CLI advisory auth lock no longer conflicts with plugin lock",
+      "created": {
+        "requestedModel": "gpt-image-2.5-flare",
+        "requestedSize": "1024x1024",
+        "actualSize": "1536x1024"
+      },
+      "edited": "generated image supplied by durable session handle",
+      "probe": {
+        "unknownModelHttp": 200,
+        "effectiveModelReturned": false,
+        "requestedPortrait": "1024x1536",
+        "actualSize": "1536x1024",
+        "requestedCount": 2,
+        "actualCount": 1
+      },
+      "accountRPC": "status and weekly allowance returned on loopback"
+    },
+    "desktop": "native Electron renderer opened image preferences and listed local panels",
+    "workspaceTools": "real Host projects operation and all three bundled panels opened",
+    "firecrawl": "example.com returned HTTP 200",
+    "openDesignCloud": "authenticated status returned loggedIn=true",
+    "graphify": "0.9.118 local AST extraction, update, query, path and explain"
+  },
+  "scopeLimits": [
+    "Local macOS ARM64 verification",
+    "Image backend behavior is an observation for this account and date",
+    "OpenDesign project operations and Graphify semantic extraction were outside the live checks",
+    "Workspace Tools check and review logic exercised in tests"
+  ]
+}
