@@ -97,7 +97,8 @@ export function handoffEvidence(events, git, identity) {
     const msg = event.data.message; const call = calls.get(msg?.toolCallId); if (!call) continue;
     if (!/^(?:bash|shell|run_code)$/.test(call.name)) { if (msg?.isError || event.data.error) unresolved.push({ seq: event.seq, tool: call.name, evidence: textOf(msg?.content).slice(0, 1500) }); continue; }
     const output = textOf(msg.content); const marker = /\[exit code:\s*(-?\d+)\]\s*$/i.exec(output);
-    const meta = event.data.meta; const exitCode = typeof meta?.exitCode === 'number' ? meta.exitCode : marker ? Number(marker[1]) : null;
+    const meta = event.data.meta; let exitCode = marker ? Number(marker[1]) : null;
+    if (typeof meta?.exitCode === 'number') exitCode = meta.exitCode;
     let args; try { args = JSON.parse(call.arguments); } catch { args = {}; }
     checks.push({ seq: event.seq, tool: call.name, command: typeof args.command === 'string' ? args.command.slice(0, 3000) : 'Unknown command', exitCode, successEvidence: exitCode === 0 && !msg.isError && !event.data.error, output: output.slice(-4000) });
   }

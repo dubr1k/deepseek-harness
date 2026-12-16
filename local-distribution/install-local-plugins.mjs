@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -20,6 +21,10 @@ export function installLocalPlugins(base, profile, manifest, { nativeCreator = f
     if (pkg.name !== plugin.name || pkg.version !== plugin.version || !pkg.dsh?.bundle) throw new Error(`Invalid bundle: ${plugin.directory}`);
     const relative = `created-plugins/stable-kit/${plugin.directory}-${plugin.version}`;
     fs.cpSync(source, path.join(profile, relative), { recursive: true });
+    if (plugin.name === 'dsh-creator-inspect-hotfix') {
+      const target = path.join(profile, relative);
+      execFileSync('/usr/bin/tar', ['-xzf', path.join(source, 'runtime.tar.gz'), '-C', target]);
+    }
     manifest.dependencies[plugin.name] = `link:./${relative}`;
     if (!manifest.dsh.profile.bundles.includes(plugin.name)) manifest.dsh.profile.bundles.push(plugin.name);
   }

@@ -106,11 +106,6 @@ const GENERIC_SKIPS: readonly GenericSkip[] = [
   // Fork fixtures use runtime event and preset names; the scoped directory fixture uses a leaf name.
   { file: 'apps/web/tests/creator-client-inspection.snapshot.ts', upstream: ['cordis'] },
   { file: 'apps/web/tests/input-plugin-extensions.e2e.ts', upstream: ['schemastery'] },
-  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/index.js', upstream: ['cordis'] },
-  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/typert.host.js', upstream: ['cordis'] },
-  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/types/index.js', upstream: ['cordis'] },
-  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/types/inspect-registry.js', upstream: ['cordis'] },
-  { file: 'local-distribution/plugins/creator-inspect-hotfix/lib/types/types.d.ts', upstream: ['cordis'] },
   { file: 'packages/extensions/cordis-host-runner/tests/inspect-subagent.host.spec.ts', upstream: ['cordis'] },
   // The codemod's positive and negative fixtures contain both package spellings.
   { file: 'scripts/rescope-vendor.spec.ts', upstream: RENAMES.map(rename => rename.upstream), fixture: true },

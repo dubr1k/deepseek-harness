@@ -1,0 +1,35 @@
+{
+  "platform": "macOS arm64",
+  "desktop": "0.3.0-rc.3",
+  "upstream": "dsh-v0.3.0-rc.3",
+  "piAi": "1.10.0",
+  "codex": "0.3.4-rc.14",
+  "tests": {
+    "harnessFocused": 649,
+    "codex": 576,
+    "localPluginsAndInstaller": 34,
+    "creatorClientInspectionReplay": "passed",
+    "codexPackageSmoke": "passed"
+  },
+  "headless": {
+    "profile": "isolated",
+    "model": "gpt-6.1-sol",
+    "reply": "DSH_RC3_OK"
+  },
+  "diskImage": {
+    "sha256": "7620214bbeb3bd0727636c377118d9b5870e9c47051db2e5d5891d13694f72b9",
+    "signature": "ad hoc",
+    "readOnlyMountInstaller": "passed",
+    "verified": true
+  },
+  "web": {
+    "profile": "isolated copy of Desktop",
+    "fast": "Off",
+    "quotaVisible": true,
+    "createImageButton": true,
+    "projectPassport": 200,
+    "workspaceTools": 200,
+    "taskTemplatesVisible": true,
+    "deepseekProfile": 403
+  }
+}

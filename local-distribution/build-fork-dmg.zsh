@@ -17,10 +17,10 @@ mkdir -p "$integration/payload" "$integration/plugins"
 codesign --verify --deep --strict "$app"
 # Read the kit manifest with the Node runtime supplied by this exact app.
 electron="$app/Contents/MacOS/DeepSeek Harness"
-archive=$(ELECTRON_RUN_AS_NODE=1 "$electron" -p 'JSON.parse(require("fs").readFileSync(process.argv[1])).codex.package' "$kit/versions.json")
+archive=$(ELECTRON_RUN_AS_NODE=1 "$electron" -p 'JSON.parse(require("fs").readFileSync(process.argv[1])).forkCodex.package' "$kit/versions.json")
 [[ "$archive" == payload/dsh-codex-auth-*.tgz && "${archive:t}" == "${archive#payload/}" ]]
-ditto --noextattr --norsrc "$app" "$root/DeepSeek Harness (Pi 1.7.0).app"
-codesign --verify --deep --strict "$root/DeepSeek Harness (Pi 1.7.0).app"
+ditto --noextattr --norsrc "$app" "$root/DeepSeek Harness.app"
+codesign --verify --deep --strict "$root/DeepSeek Harness.app"
 ln -s /Applications "$root/Applications"
 cp "$kit/Configure Fork.command" "$root/Настроить Harness.command"
 cp "$kit/docs/MACOS-FORK.ru.md" "$root/Установка.txt"

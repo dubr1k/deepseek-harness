@@ -36,8 +36,12 @@ function host(root, events = []) {
     subagents: { resolveName: async (caller, name) => { assert.equal(caller, parent); assert.equal(name, 'native-reviewer'); return 'native-child'; }, interrupt: (id, authority) => interrupted.push({id,authority}) },
     tools: { executable: (_name, scope) => { assert.equal(scope, parent); return {}; }, execute: async () => { throw new Error('Native reviewer unit adapter not installed.'); } },
     shell: { resolve: spec => spec, execute: async spec => ({ result: () => new Promise(resolve => {
+      function exitStatus(error) {
+        if (!error) return 0;
+        return Number.isInteger(error.code) ? error.code : null;
+      }
       const start = Date.now();
-      const childProcess = exec(spec.command, { cwd: spec.workdir, signal: spec.signal, timeout: spec.timeoutMs, maxBuffer: spec.stdoutMaxBytes, env:Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('NODE_TEST_'))), shell:'/bin/bash' }, (error, stdout, stderr) => resolve({ exitCode: Number.isInteger(error?.code) ? error.code : error ? null : 0, signal:error?.signal ?? null, timedOut:!!error?.killed && Date.now()-start >= spec.timeoutMs, aborted:!!spec.signal?.aborted, timeoutMs:spec.timeoutMs, stdout:{text:stdout,truncated:false},stderr:{text:stderr,truncated:false} }));
+      const childProcess = exec(spec.command, { cwd: spec.workdir, signal: spec.signal, timeout: spec.timeoutMs, maxBuffer: spec.stdoutMaxBytes, env:Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('NODE_TEST_'))), shell:'/bin/bash' }, (error, stdout, stderr) => resolve({ exitCode: exitStatus(error), signal:error?.signal ?? null, timedOut:!!error?.killed && Date.now()-start >= spec.timeoutMs, aborted:!!spec.signal?.aborted, timeoutMs:spec.timeoutMs, stdout:{text:stdout,truncated:false},stderr:{text:stderr,truncated:false} }));
       childProcess.on('error', () => {});
     }) }) }
   };

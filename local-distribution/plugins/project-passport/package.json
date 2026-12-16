@@ -1,6 +1,6 @@
 {
   "name": "@dsh-local/view-16f6f54d-d6b2-4f85-81f1-515c5a10dc8b",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Read-only project passport panel",
   "private": true,
   "type": "module",

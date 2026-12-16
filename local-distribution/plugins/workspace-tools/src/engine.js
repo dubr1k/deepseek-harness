@@ -5,6 +5,11 @@ import { randomUUID } from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { hash, textOf, sensitive, assertText, projectDocuments, gitSnapshot, handoffEvidence, handoffMarkdown, firecrawlCaptures, verifyQuotes, recordMarkdown } from './evidence.js';
 
+function reviewStatus(git, recorded) {
+  if (!git.complete) return 'unknown';
+  return git.fingerprint === recorded.fingerprint ? 'matches captured diff; historical evidence, not current re-execution' : 'stale';
+}
+
 const clone = value => JSON.parse(JSON.stringify(value));
 const now = () => new Date().toISOString();
 const activeStates = new Set(['checking', 'reviewing', 'starting-review']);
@@ -39,7 +44,7 @@ export class WorkflowEngine {
     try { git = await this.git(project, signal); }
     catch (error) { signal?.throwIfAborted(); git = { status: `Git unavailable: ${error.message}`, fingerprint: 'unknown', staged: '', unstaged: '', complete: false }; }
     const evidence = await this.observation(project, sessionId, signal, o => handoffEvidence(o.events, git, this.identity(project, sessionId)));
-    evidence.workflow = [...this.table.entries()].map(([,r]) => r).filter(r => r.kind === 'review' && r.projectId === project.id && r.sessionId === sessionId).sort((a,b) => b.createdAt.localeCompare(a.createdAt)).slice(0,10).map(r => ({ id: r.id, fingerprint: r.git.fingerprint, current: git.complete ? git.fingerprint === r.git.fingerprint ? 'matches captured diff; historical evidence, not current re-execution' : 'stale' : 'unknown', state: r.state, childId: r.childId ?? null, stopReason: r.stopReason ?? null, findings: (r.findings ?? []).slice(0,20).map(f => ({ severity: f.severity, file: f.file, line: f.line, message: f.message.slice(0,500), caveat: f.caveat })), checks: r.checks.slice(-20).map(c => ({ command: c.command.slice(0,300), exitCode: c.exitCode, timedOut: c.timedOut, aborted: c.aborted, startedAt: c.startedAt, endedAt: c.endedAt, fingerprint: c.fingerprint })) }));
+    evidence.workflow = [...this.table.entries()].map(([,r]) => r).filter(r => r.kind === 'review' && r.projectId === project.id && r.sessionId === sessionId).sort((a,b) => b.createdAt.localeCompare(a.createdAt)).slice(0,10).map(r => ({ id: r.id, fingerprint: r.git.fingerprint, current: reviewStatus(git, r.git), state: r.state, childId: r.childId ?? null, stopReason: r.stopReason ?? null, findings: (r.findings ?? []).slice(0,20).map(f => ({ severity: f.severity, file: f.file, line: f.line, message: f.message.slice(0,500), caveat: f.caveat })), checks: r.checks.slice(-20).map(c => ({ command: c.command.slice(0,300), exitCode: c.exitCode, timedOut: c.timedOut, aborted: c.aborted, startedAt: c.startedAt, endedAt: c.endedAt, fingerprint: c.fingerprint })) }));
     return evidence;
   }
   identity(project, sessionId = '') { return { projectId: project.id, projectTitle: project.title, projectPath: project.root, sessionId }; }
@@ -263,7 +268,10 @@ export class WorkflowEngine {
       const valid = parsed?.complete === true && Array.isArray(parsed.findings) && parsed.findings.length <= 100 && parsed.findings.every(f => ['critical','high','medium','low','info'].includes(f.severity) && typeof f.file === 'string' && typeof f.message === 'string' && (f.line === null || (Number.isSafeInteger(f.line) && f.line > 0)) && typeof f.caveat === 'string');
       let stale;
       try { const project = await this.project(record.projectId); stale = (await this.git(project)).fingerprint !== record.git.fingerprint; } catch { stale = true; }
-      const state = op.failure ? 'failed' : info.stopReason === 'completed' && valid ? 'reviewed' : info.stopReason === 'aborted' ? 'cancelled' : 'incomplete';
+      let state = 'incomplete';
+      if (op.failure) state = 'failed';
+      else if (info.stopReason === 'completed' && valid) state = 'reviewed';
+      else if (info.stopReason === 'aborted') state = 'cancelled';
       await this.finishOp(op, { childId: child.id, nativeRunId: child.runId, state, stale, stopReason: info.stopReason, reviewerText: text, findings: valid ? parsed.findings : [], caveats: [...(op.failure ? [op.failure] : []), ...(Array.isArray(parsed?.caveats) ? parsed.caveats.filter(x => typeof x === 'string').slice(0,20) : []), 'Native review is advisory, not a commit approval.', ...(valid ? [] : ['Native output was incomplete, failed or not structured findings.'])] });
     })().catch(error => this.finishOp(op, { state: 'failed', caveats: [error.message] })));
   }

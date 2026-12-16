@@ -1,6 +1,6 @@
-# DeepSeek Harness — наш билд fork-2026.12.02
+# DeepSeek Harness — наш билд fork-2026.12.16
 
-Это интеграционный комплект для **macOS ARM64** на базе оригинального подписанного **DSH Desktop 0.2.2-rc.5**. «Stable» — название нашей закреплённой конфигурации; сам DSH остаётся developer preview. Ветка `release/codex-integrations` форка [dubr1k/deepseek-harness](https://github.com/dubr1k/deepseek-harness/tree/release/codex-integrations) содержит исходники Harness 0.2.3-alpha.3 и этот установочный комплект. В сборке из исходников форка используется pi-ai 1.7.0. Подписанный Desktop из этого комплекта поставляется с pi-ai 1.3.0. Плагин Codex поддерживает обе версии.
+В сборку для Apple Silicon входят Harness 0.3.0-rc.3, Pi 1.10.0 и Codex 0.3.4-rc.14. Установщик выбирает версию Codex по приложению. Для прежнего подписанного Desktop 0.2.2-rc.5 сохранён Codex rc.13 с Pi 1.3.0.
 
 [Установка сборки форка из DMG](docs/MACOS-FORK.ru.md).
 
@@ -8,14 +8,14 @@
 
 | Компонент | Состав |
 |---|---|
-| Codex 0.3.4-rc.13, наша ревизия | Вход через ChatGPT, GPT-6.2 Astra и Sol, Fast, квоты и генерация изображений |
+| Codex 0.3.4-rc.14, наша ревизия | Вход через ChatGPT, GPT-6.2 Astra и Sol, Fast, квоты и генерация изображений |
 | Изображения в чате | Создание и редактирование по описанию, прозрачный фон по запросу, фактические размеры в галерее, сохранение оригинала через «Сохранить как…» |
 | Настройки каждого изображения | Create image в новой беседе и возле поля ввода; модель Sunburst / Flare / GPT Image 2, качество, размер; те же параметры возле Edit |
 | Обработка ошибок | Раздельные сообщения о модерации, авторизации, лимитах и недоступности backend |
 | Запросы Codex SSE | Обычный JSON без zstd; устранён воспроизводимый `400 Bad Request` при продолжении Astra |
 | Нативные роли DSH | Luna, Terra, Sol, Astra; штатные субагенты вместо внешнего Codex subprocess bundle |
-| Workspace tools 1.0.6 | Handoff, Pre-commit review, Research notebook; компактные кнопки без заливки в шапке |
-| Project Passport 1.0.7 | Сведения из AGENTS.md и связанных документов |
+| Workspace tools 1.0.7 | Handoff, Pre-commit review, Research notebook; компактные кнопки без заливки в шапке |
+| Project Passport 1.0.8 | Сведения из AGENTS.md и связанных документов |
 | Task templates 1.0.0 | Библиотека шаблонов запросов, [пример использования](docs/TASK-TEMPLATES.md) |
 | Creator Inspect | В форке работает встроенный обработчик, а подписанный rc.5 использует комплектный hotfix |
 | Firecrawl | MCP stdio, импорт существующего локального подключения |
@@ -24,7 +24,7 @@
 
 Точные версии, ревизия Codex и имя установочного архива: [versions.json](versions.json). Исходники локальных плагинов находятся в `plugins/`, точный снимок исходников Codex — в `sources/`, готовый архив Codex и роли — в `payload/`. Лицензии сохранены в компонентах и архивах. Код Codex публикуется в [нашем форке](https://github.com/dubr1k/dsh-codex-auth); изменения предложены в [upstream PR #31](https://github.com/suntianc/dsh-codex-auth/pull/31).
 
-## Как установить
+## Установка прежнего подписанного Desktop 0.2.2-rc.5
 
 1. Скачайте официальный ZIP по ссылке `baseArchive.originalUrl` в versions.json, сверьте SHA-512 из `baseArchive.sha512Base64`, распакуйте и перенесите `DeepSeek Harness.app` в `/Applications`. Проверьте подпись командой `codesign --verify --deep --strict "/Applications/DeepSeek Harness.app"`.
 2. Клонируйте этот форк и переключитесь на `release/codex-integrations`. Из каталога `local-distribution` выполните `shasum -a 256 -c SHA256SUMS`.
@@ -43,7 +43,7 @@ Graphify использует явный маршрут `openrouter` → `https:
 
 ## Проверки и восстановление
 
-Результаты текущего прогона приведены в [отчёте 0.2.3-alpha.3](evidence/build-2026.12.02.json). Предыдущие результаты сохранены в `evidence/` и `verification.json`.
+Результаты текущего прогона приведены в [отчёте 0.3.0-rc.3](evidence/build-2026.12.16.json). Предыдущие результаты сохранены в `evidence/` и `verification.json`.
 
 Для отката закройте DSH, сохраните текущий профиль отдельно и верните `~/.dsh/backups/before-codex-kit-<timestamp>` на место `~/.dsh/profiles/desktop`. Не заменяйте хранилища сессий и авторизации. Копия прежнего навыка Graphify при его наличии находится в `graphify-skill` внутри этой резервной копии. Порядок обновления базы: [docs/UPDATING.md](docs/UPDATING.md).
 

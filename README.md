@@ -2,11 +2,21 @@
 
 English | [中文](README.zh.md)
 
+[Русский](README.ru.md)
+
 DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
 
 It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
 
 Documentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+
+## Our macOS build
+
+The Apple Silicon fork **fork-2026.12.16** runs **Harness 0.3.0-rc.3** with **Pi 1.10.0**. Desktop and the bundled dsh CLI share one runtime.
+
+The kit includes **Codex 0.3.4-rc.14** with ChatGPT sign-in, GPT-6.2 Astra and Sol, Fast mode, quota display, and in-chat image creation and editing. It also includes native agent roles, Workspace tools, Project Passport, Task templates, Firecrawl MCP integration, and the DSH adapter for Graphify **0.9.124**. Describe the desired aspect ratio in the prompt and use the transparent-background option when needed. The gallery shows actual dimensions. Right-click an image and choose **Save as…** to save the original in Desktop.
+
+Download the [fork Desktop DMG for Apple Silicon](https://github.com/dubr1k/deepseek-harness/releases/tag/fork-v0.3.0-rc.3). Follow the [Desktop kit installation guide in Russian](local-distribution/README.ru.md). See the [pinned component versions](local-distribution/versions.json), [kit checksums](local-distribution/SHA256SUMS), and [verification results](local-distribution/evidence/build-2026.12.16.json).
 
 ## Developer preview
 

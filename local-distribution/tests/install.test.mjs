@@ -19,6 +19,7 @@ test('portable bundles resolve from a fresh profile and preserve unrelated packa
       const target = path.join(profile, manifest.dependencies[p.name].slice(5));
       const pkg = JSON.parse(fs.readFileSync(path.join(target, 'package.json')));
       assert.equal(pkg.version, p.version);
+      if (pkg.main) assert.ok(fs.existsSync(path.join(target, pkg.main)));
       assert.ok(fs.existsSync(path.join(target, pkg.dsh.bundle.patch)));
       const entry = typeof pkg.exports['.'] === 'string' ? pkg.exports['.'] : pkg.exports['.'].default;
       assert.ok(fs.existsSync(path.join(target, entry)));

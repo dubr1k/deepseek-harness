@@ -24,6 +24,7 @@ for (const line of processes) {
  }
 }
 const versions=JSON.parse(fs.readFileSync(path.join(base,'versions.json'),'utf8'));
+const codexPlugin = forkDesktop ? versions.forkCodex : versions.codex;
 const expected=forkDesktop ? versions.forkDesktop : versions.desktop;
 const installed=execFileSync('/usr/bin/plutil',['-extract','CFBundleShortVersionString','raw',path.join(app,'Contents/Info.plist')],{encoding:'utf8'}).trim();
 if(installed!==expected) throw new Error(`This kit requires DSH ${expected}; found ${installed}. Validate a new release before upgrading.`);
@@ -38,7 +39,7 @@ fs.cpSync(profile,backup,{recursive:true,dereference:false});
 try {
  const payload=path.join(base,'payload');
  const plugin=path.join(home,'local-plugins/codex-kit');fs.mkdirSync(plugin,{recursive:true});
- const archive=path.join(plugin,path.basename(versions.codex.package));fs.copyFileSync(path.join(base,versions.codex.package),archive);
+ const archive=path.join(plugin,path.basename(codexPlugin.package));fs.copyFileSync(path.join(base,codexPlugin.package),archive);
  const role=path.join(profile,'created-plugins/dsh-codex-role-compat');fs.cpSync(path.join(payload,'dsh-codex-role-compat'),role,{recursive:true});
  const manifestFile=path.join(profile,'package.json');const manifest=JSON.parse(fs.readFileSync(manifestFile,'utf8'));
  manifest.dependencies??={};manifest.dependencies['dsh-codex-role-compat']='link:./created-plugins/dsh-codex-role-compat';

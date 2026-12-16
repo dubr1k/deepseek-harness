@@ -10,11 +10,11 @@ Harness построен на [Cordis](https://github.com/cordiverse/cordis). Е
 
 ## Наш комплект для macOS
 
-Комплект **fork-2026.12.02** предназначен для оригинального подписанного приложения **DSH Desktop 0.2.2-rc.5** на Mac с Apple Silicon. Исходники в форке основаны на **Harness 0.2.3-alpha.3**.
+Сборка **fork-2026.12.16** для Apple Silicon использует **Harness 0.3.0-rc.3** и **Pi 1.10.0**. Desktop и команда `dsh` запускаются из одного приложения.
 
-Плагин **Codex 0.3.4-rc.13** добавляет вход через ChatGPT, модели GPT-6.2 Astra и Sol, режим Fast, отображение квот, создание и редактирование изображений в чате. В комплект также входят встроенные роли агентов, Workspace tools, Project Passport, Task templates, интеграция Firecrawl MCP и адаптер DSH для Graphify **0.9.124**. Соотношение сторон указывается в описании, прозрачный фон включается галочкой. Галерея показывает фактические размеры. Чтобы сохранить оригинал в Desktop, нажмите правой кнопкой на изображении и выберите **Сохранить как…**.
+Плагин **Codex 0.3.4-rc.14** добавляет вход через ChatGPT, модели GPT-6.2 Astra и Sol, режим Fast, отображение квот, создание и редактирование изображений в чате. В комплект также входят встроенные роли агентов, Workspace tools, Project Passport, Task templates, интеграция Firecrawl MCP и адаптер DSH для Graphify **0.9.124**. Соотношение сторон указывается в описании, прозрачный фон включается галочкой. Галерея показывает фактические размеры. Чтобы сохранить оригинал в Desktop, нажмите правой кнопкой на изображении и выберите **Сохранить как…**.
 
-[Скачать DMG форка для Apple Silicon](https://github.com/dubr1k/deepseek-harness/releases/tag/fork-v0.2.3-alpha.3) · [Установка комплекта Desktop](local-distribution/README.ru.md) · [Версии компонентов](local-distribution/versions.json) · [Контрольные суммы](local-distribution/SHA256SUMS) · [Результаты проверок](local-distribution/evidence/build-2026.12.02.json)
+[Скачать DMG форка для Apple Silicon](https://github.com/dubr1k/deepseek-harness/releases/tag/fork-v0.3.0-rc.3) · [Установка комплекта Desktop](local-distribution/README.ru.md) · [Версии компонентов](local-distribution/versions.json) · [Контрольные суммы](local-distribution/SHA256SUMS) · [Результаты проверок](local-distribution/evidence/build-2026.12.16.json)
 
 ## Предварительная версия для разработчиков
 

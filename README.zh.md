@@ -2,11 +2,21 @@
 
 [English](README.md) | 中文
 
+[Русский](README.ru.md)
+
 DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
 
 它构建于**一切皆插件**的架构之上，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
 
 文档：[https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+
+## 我们的 macOS 构建
+
+Apple Silicon 版 **fork-2026.12.16** 使用 **Harness 0.3.0-rc.3** 和 **Pi 1.10.0**。桌面应用与内置的 dsh 命令行共用同一个运行环境。
+
+套件包含 **Codex 0.3.4-rc.14**，支持使用 ChatGPT 登录、GPT-6.2 Astra 和 Sol、Fast 模式、配额显示以及在聊天中创建和编辑图像。套件还包含原生 agent 角色、Workspace tools、Project Passport、Task templates、Firecrawl MCP 集成，以及面向 Graphify **0.9.124** 的 DSH 适配器。在描述中指定宽高比，按需勾选透明背景。图库显示实际尺寸。在桌面端右键单击图片，选择**另存为…**即可保存原图。
+
+[下载适用于 Apple Silicon 的 fork 版 Desktop DMG](https://github.com/dubr1k/deepseek-harness/releases/tag/fork-v0.3.0-rc.3)。请参阅[俄文 Desktop 套件安装指南](local-distribution/README.ru.md)、[组件固定版本](local-distribution/versions.json)、[套件校验和](local-distribution/SHA256SUMS)和[验证结果](local-distribution/evidence/build-2026.12.16.json)。
 
 ## 开发者预览
 
