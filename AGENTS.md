@@ -4,9 +4,9 @@ DeepSeek Harness is an all-plugin Cordis agent harness. Read [docs/architecture.
 
 ## Наш форк и рабочий Mac
 
-- Исходники — `~/Syncthing/development/deepseek-harness-stable`. При публикации обновляй `dubr1k/deepseek-harness` напрямую в `release/codex-integrations` без PR. Сверяй релиз с `deepseek-ai/deepseek-harness`. Соседний `../deepseek-harness-stable-kit` — отдельный репозиторий GitLab.
+- Из `~/Syncthing/development/deepseek-harness-stable` публикуй коммиты в `dubr1k/deepseek-harness`, ветка `release/codex-integrations`. Оба форка обновляй без PR. Сверяй релиз с `deepseek-ai/deepseek-harness`. GitLab-комплект `../deepseek-harness-stable-kit` отдельный.
 - [Обновление](local-distribution/docs/UPDATING.md) и [версии](local-distribution/versions.json). В `local-distribution/` лежат плагины Passport, Workspace tools и Task templates (`plugins/`), роли и Graphify (`payload/`), проверки (`evidence/`), контрольные суммы (`SHA256SUMS`).
-- Codex правь в `~/.local/src/dsh-codex-auth`. Обновляй вместе `sources/`, `payload/` и `forkCodex` комплекта. Поле `codex` относится к прежнему подписанному Desktop.
+- Из `~/.local/src/dsh-codex-auth` публикуй коммиты в `dubr1k/dsh-codex-auth` (`fork/update/dsh-030-rc3`). В Harness синхронизируй `sources/`, `payload/`, `forkCodex`. Сверяй `forkCodex.commit` с GitHub. Поле `codex` оставь прежнему подписанному Desktop.
 - Для Pi сверяй `packages/llm/llm-pi-ai/`, `patches/`, `pnpm-workspace.yaml` и `apps/desktop/scripts/runtime-patch-policy.ts`. Перед упаковкой проверяй подписанный помощник Computer Use через `scripts/cua-helper/`.
 - Сборка — `apps/desktop/.desktop-build/targets/mac-arm64/unsigned-artifacts/mac-arm64/`. Установщик — `local-distribution/Configure Fork.command`. Образ — `dist/rc3/`, упаковщик — `local-distribution/build-fork-dmg.zsh`. Оба запуска `dsh` (`~/.local/bin`, `/usr/local/bin`) ведут в `/Applications/DeepSeek Harness.app`.
 - В `~/.dsh/` сохраняй `profiles/desktop/`, `profiles/headless/`, `sessions/`, `storages/`, `skills/`, `local-plugins/` и `backups/`. Проверяй обновления с отдельным `DSH_HOME`. Правки профиля — `cordis.patch.yml`, зависимости — `package.json` и `created-plugins/stable-kit/`. Файл `local-plugins/codex-kit/firecrawl.json` содержит секреты.
