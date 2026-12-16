@@ -2,6 +2,16 @@
 
 DeepSeek Harness is an all-plugin Cordis agent harness. Read [docs/architecture.md](docs/architecture.md) before changing `packages/`; follow [docs/AGENTS.md](docs/AGENTS.md) for documentation.
 
+## Наш форк и рабочий Mac
+
+- Исходники — `~/Syncthing/development/deepseek-harness-stable`. При публикации обновляй `dubr1k/deepseek-harness` напрямую в `release/codex-integrations` без PR. Сверяй релиз с `deepseek-ai/deepseek-harness`. Соседний `../deepseek-harness-stable-kit` — отдельный репозиторий GitLab.
+- [Обновление](local-distribution/docs/UPDATING.md) и [версии](local-distribution/versions.json). В `local-distribution/` лежат плагины Passport, Workspace tools и Task templates (`plugins/`), роли и Graphify (`payload/`), проверки (`evidence/`), контрольные суммы (`SHA256SUMS`).
+- Codex правь в `~/.local/src/dsh-codex-auth`. Обновляй вместе `sources/`, `payload/` и `forkCodex` комплекта. Поле `codex` относится к прежнему подписанному Desktop.
+- Для Pi сверяй `packages/llm/llm-pi-ai/`, `patches/`, `pnpm-workspace.yaml` и `apps/desktop/scripts/runtime-patch-policy.ts`. Перед упаковкой проверяй подписанный помощник Computer Use через `scripts/cua-helper/`.
+- Сборка — `apps/desktop/.desktop-build/targets/mac-arm64/unsigned-artifacts/mac-arm64/`. Установщик — `local-distribution/Configure Fork.command`. Образ — `dist/rc3/`, упаковщик — `local-distribution/build-fork-dmg.zsh`. Оба запуска `dsh` (`~/.local/bin`, `/usr/local/bin`) ведут в `/Applications/DeepSeek Harness.app`.
+- В `~/.dsh/` сохраняй `profiles/desktop/`, `profiles/headless/`, `sessions/`, `storages/`, `skills/`, `local-plugins/` и `backups/`. Проверяй обновления с отдельным `DSH_HOME`. Правки профиля — `cordis.patch.yml`, зависимости — `package.json` и `created-plugins/stable-kit/`. Файл `local-plugins/codex-kit/firecrawl.json` содержит секреты.
+- Отдельный Pi TUI — `/opt/homebrew/bin/pi`. Расширения — `~/.pi/agent/extensions/`, виджет задач — `~/.pi/agent/local-packages/pi-tasks-truthful/`. Проверяй запуск с расширениями.
+
 ## Coding standards
 
 **Read and follow [DSH Core Guidelines](docs/core-guidelines/README.md) when coding.**
