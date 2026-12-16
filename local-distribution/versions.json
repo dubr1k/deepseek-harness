@@ -95,11 +95,11 @@
   },
   "forkDesktop": "0.3.0-rc.3",
   "forkCodex": {
-    "version": "0.3.4-rc.15",
-    "commit": "c6dc9b16370c3fb4830d97eaf3664b7c3f7be9dd",
-    "source": "sources/dsh-codex-auth-c6dc9b16370c.tar.gz",
-    "package": "payload/dsh-codex-auth-0.3.4-rc.15-c6dc9b16370c.tgz",
+    "version": "0.3.4-rc.16",
+    "commit": "2db50772dc8f4f69eb8fa3bf45142879935ad683",
+    "source": "sources/dsh-codex-auth-2db50772dc8f.tar.gz",
+    "package": "payload/dsh-codex-auth-0.3.4-rc.16-2db50772dc8f.tgz",
     "repository": "https://github.com/dubr1k/dsh-codex-auth",
-    "sha256": "add1296cb8b056756930a05f684b1b20df39ec3ca4d8f51cf5bdf65cdb4703d3"
+    "sha256": "d52034fbce2c2e8a5a07e85ee1b22c9a3c31bc8c10710d0393cd0cce4a3ca24d"
   }
 }
